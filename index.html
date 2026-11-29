@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-mode="focus">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanso — Estudos Pomodoro & Sons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <span class="brand-name">Kanso</span>
+          <span class="brand-sub">Estúdio Pomodoro</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="quick-audio-pill" id="quickAudioPill" title="Status do áudio ambiente">
+          <canvas id="miniVisualizer" width="36" height="16" aria-hidden="true"></canvas>
+          <button class="icon-btn-sm" id="masterMuteBtn" aria-label="Silenciar ou ativar sons" title="Silenciar tudo (M)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path class="vol-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path class="vol-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+          <input type="range" id="masterVolumeTop" min="0" max="100" value="75" aria-label="Volume mestre" />
+        </div>
+
+        <button class="ghost-btn" id="zenModeBtn" title="Modo Zen (Z)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span>Modo Zen</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="settingsBtn" aria-label="Configurações" title="Configurações">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Timer Stage -->
+      <section class="timer-stage" aria-label="Temporizador Pomodoro">
+        <div class="mode-switcher" role="tablist" aria-label="Modo da sessão">
+          <button class="mode-btn active" data-mode="focus" role="tab" aria-selected="true">Foco</button>
+          <button class="mode-btn" data-mode="short" role="tab" aria-selected="false">Pausa Curta</button>
+          <button class="mode-btn" data-mode="long" role="tab" aria-selected="false">Pausa Longa</button>
+        </div>
+
+        <div class="timer-dial-wrap">
+          <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="ring-track" cx="160" cy="160" r="144"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="144"></circle>
+          </svg>
+
+          <div class="timer-readout">
+            <span class="session-label" id="sessionLabel">SESSÃO DE FOCO</span>
+            <div class="time-display" id="timeDisplay" aria-live="off">25:00</div>
+            <div class="cycle-dots" id="cycleDots" title="Ciclos até a pausa longa"></div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="control-secondary" id="resetBtn" title="Reiniciar tempo (R)" aria-label="Reiniciar">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+
+          <button class="control-primary" id="startPauseBtn">
+            <svg class="icon play-icon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <svg class="icon pause-icon" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <span id="startPauseLabel">Iniciar Foco</span>
+          </button>
+
+          <button class="control-secondary" id="skipBtn" title="Avançar etapa (S)" aria-label="Avançar etapa">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Active Task Banner -->
+        <div class="active-task-card" id="activeTaskCard">
+          <div class="active-task-meta">
+            <span class="active-dot"></span>
+            <span class="active-kicker">Estudando agora</span>
+          </div>
+          <div class="active-task-body">
+            <span class="active-task-title" id="activeTaskTitle">Nenhuma tarefa selecionada</span>
+            <span class="active-task-count" id="activeTaskCount"></span>
+          </div>
+        </div>
+
+        <!-- Daily Progress Strip -->
+        <div class="daily-strip">
+          <div class="daily-strip-top">
+            <span>Meta diária: <strong id="dailyGoalText">0 / 8 pomodoros</strong></span>
+            <span id="dailyMinutesText">0 min focados hoje</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="dailyGoalBar"></div>
+          </div>
+        </div>
+
+        <p class="shortcuts-hint">
+          <kbd>Espaço</kbd> Iniciar/Pausar · <kbd>R</kbd> Reiniciar · <kbd>S</kbd> Pular · <kbd>M</kbd> Silenciar · <kbd>Z</kbd> Modo Zen
+        </p>
+      </section>
+
+      <!-- Right: Studio Panel (Sounds, Tasks, Notes, Stats) -->
+      <aside class="studio-panel" aria-label="Painel de estudos e sons">
+        <nav class="panel-tabs" role="tablist">
+          <button class="panel-tab active" data-tab="sounds" role="tab" aria-selected="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            Sons
+          </button>
+          <button class="panel-tab" data-tab="tasks" role="tab" aria-selected="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            Tarefas
+            <span class="tab-badge" id="tasksBadge">0</span>
+          </button>
+          <button class="panel-tab" data-tab="notes" role="tab" aria-selected="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Notas
+          </button>
+          <button class="panel-tab" data-tab="stats" role="tab" aria-selected="false">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            Progresso
+          </button>
+        </nav>
+
+        <!-- TAB 1: SOUNDS MIXER -->
+        <div class="tab-content active" id="tab-sounds" role="tabpanel">
+          <div class="section-head">
+            <div>
+              <h2>Paisagens Sonoras</h2>
+              <p class="muted">Misture sons gerados em tempo real para entrar em fluxo.</p>
+            </div>
+            <button class="text-btn" id="stopAllSoundsBtn">Parar todos</button>
+          </div>
+
+          <div class="presets-row" aria-label="Combinações prontas">
+            <button class="preset-chip" data-preset="rainy-night">Noite Chuvosa</button>
+            <button class="preset-chip" data-preset="cozy-cabin">Cabana & Lareira</button>
+            <button class="preset-chip" data-preset="deep-focus">Foco Profundo</button>
+            <button class="preset-chip" data-preset="ocean-breeze">Brisa do Mar</button>
+            <button class="preset-chip" data-preset="forest-zen">Floresta Zen</button>
+          </div>
+
+          <div class="sound-mixer-grid" id="soundMixerGrid">
+            <!-- Dynamically rendered sound cards -->
+          </div>
+
+          <div class="alarm-box">
+            <div class="section-head compact">
+              <div>
+                <h3>Som de Alarme</h3>
+                <p class="muted">Toca ao concluir o foco ou a pausa.</p>
+              </div>
+              <button class="outline-btn-sm" id="testAlarmBtn">Testar alarme</button>
+            </div>
+
+            <div class="alarm-options" id="alarmOptions">
+              <button class="alarm-chip active" data-alarm="zen-bell">Sino Zen</button>
+              <button class="alarm-chip" data-alarm="lofi-chord">Acorde Lo-Fi</button>
+              <button class="alarm-chip" data-alarm="wind-chime">Carrilhão</button>
+              <button class="alarm-chip" data-alarm="soft-pulse">Pulso Digital</button>
+            </div>
+
+            <label class="toggle-row">
+              <span>Tique-taque sutil durante o foco</span>
+              <input type="checkbox" id="tickingToggle" />
+              <span class="switch-ui"></span>
+            </label>
+
+            <label class="toggle-row">
+              <span>Pausar som ambiente quando o timer pausar</span>
+              <input type="checkbox" id="syncAudioToggle" />
+              <span class="switch-ui"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 2: TASKS -->
+        <div class="tab-content" id="tab-tasks" role="tabpanel">
+          <div class="section-head">
+            <div>
+              <h2>Plano de Estudos</h2>
+              <p class="muted">Clique em uma tarefa para focar nela.</p>
+            </div>
+            <button class="text-btn" id="clearDoneTasksBtn">Limpar concluídas</button>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <input type="text" id="taskInput" placeholder="Ex: Resolver lista de Cálculo II..." maxlength="90" required />
+            <div class="task-form-row">
+              <select id="taskTag" aria-label="Matéria ou categoria">
+                <option value="Estudo">Estudo</option>
+                <option value="Programação">Programação</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Idiomas">Idiomas</option>
+                <option value="Leitura">Leitura</option>
+                <option value="Revisão">Revisão</option>
+                <option value="Projeto">Projeto</option>
+              </select>
+              <div class="est-stepper" title="Pomodoros estimados">
+                <span>Est.:</span>
+                <button type="button" id="estMinus" aria-label="Diminuir estimativa">−</button>
+                <span id="estValue">2</span>
+                <button type="button" id="estPlus" aria-label="Aumentar estimativa">+</button>
+              </div>
+              <button type="submit" class="primary-btn-sm">Adicionar</button>
+            </div>
+          </form>
+
+          <ul class="task-list" id="taskList"></ul>
+          <div class="empty-state" id="tasksEmptyState">
+            <p>Nenhuma matéria ou tarefa ainda.</p>
+            <span class="muted">Adicione o que você pretende estudar hoje para acompanhar seus blocos.</span>
+          </div>
+        </div>
+
+        <!-- TAB 3: NOTES -->
+        <div class="tab-content" id="tab-notes" role="tabpanel">
+          <div class="section-head">
+            <div>
+              <h2>Caderno de Sessão</h2>
+              <p class="muted">Anote resumos, dúvidas ou distrações para ver depois.</p>
+            </div>
+            <span class="save-status" id="notesSaveStatus">Salvo</span>
+          </div>
+
+          <textarea
+            id="studyNotes"
+            class="notes-area"
+            placeholder="• Conceitos-chave que aprendi agora...&#10;• Dúvidas para revisar na pausa...&#10;• Ideias rápidas (tirar da cabeça para manter o foco)..."
+          ></textarea>
+
+          <div class="notes-footer">
+            <span id="notesCharCount" class="muted">0 caracteres</span>
+            <button class="outline-btn-sm" id="copyNotesBtn">Copiar notas</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: STATS -->
+        <div class="tab-content" id="tab-stats" role="tabpanel">
+          <div class="section-head">
+            <div>
+              <h2>Seu Progresso</h2>
+              <p class="muted">Consistência diária salva localmente no navegador.</p>
+            </div>
+            <button class="text-btn danger-text" id="resetStatsBtn">Zerar dados</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Hoje</span>
+              <strong class="kpi-value" id="statTodayPomos">0</strong>
+              <span class="kpi-sub">pomodoros</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tempo Total</span>
+              <strong class="kpi-value" id="statTotalHours">0h</strong>
+              <span class="kpi-sub">acumulado</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Sequência</span>
+              <strong class="kpi-value" id="statStreak">0d</strong>
+              <span class="kpi-sub">dias seguidos</span>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>Últimos 7 dias (minutos focados)</h3>
+            <div class="week-chart" id="weekChart"></div>
+          </div>
+
+          <div class="history-card">
+            <h3>Sessões recentes</h3>
+            <ul class="history-list" id="historyList"></ul>
+            <p class="muted small-empty" id="historyEmpty">Complete seu primeiro bloco de foco para ver o histórico.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Exit Zen Mode Floating Button -->
+  <button class="zen-exit-btn" id="zenExitBtn" title="Sair do Modo Zen (Z ou Esc)">
+    Sair do Modo Zen
+  </button>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Configurações do Pomodoro</h2>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Fechar configurações">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="modal-body">
+        <div class="settings-grid">
+          <label class="field">
+            <span>Foco (min)</span>
+            <input type="number" id="cfgFocus" min="1" max="120" value="25" />
+          </label>
+          <label class="field">
+            <span>Pausa Curta (min)</span>
+            <input type="number" id="cfgShort" min="1" max="45" value="5" />
+          </label>
+          <label class="field">
+            <span>Pausa Longa (min)</span>
+            <input type="number" id="cfgLong" min="1" max="60" value="15" />
+          </label>
+          <label class="field">
+            <span>Ciclos p/ Pausa Longa</span>
+            <input type="number" id="cfgCycles" min="2" max="8" value="4" />
+          </label>
+          <label class="field">
+            <span>Meta diária (pomodoros)</span>
+            <input type="number" id="cfgDailyGoal" min="1" max="24" value="8" />
+          </label>
+          <label class="field">
+            <span>Volume do Alarme (%)</span>
+            <input type="number" id="cfgAlarmVol" min="0" max="100" value="80" />
+          </label>
+        </div>
+
+        <div class="settings-toggles">
+          <label class="toggle-row">
+            <span>Iniciar pausas automaticamente</span>
+            <input type="checkbox" id="cfgAutoBreak" />
+            <span class="switch-ui"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Iniciar próximo foco automaticamente</span>
+            <input type="checkbox" id="cfgAutoFocus" />
+            <span class="switch-ui"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Notificações do navegador ao finalizar</span>
+            <input type="checkbox" id="cfgNotifications" />
+            <span class="switch-ui"></span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="outline-btn" id="resetDefaultsBtn">Restaurar padrão</button>
+          <button type="submit" class="primary-btn">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

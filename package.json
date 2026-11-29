@@ -1,0 +1,8 @@
+{
+  "name": "pomodoro-estudos",
+  "version": "1.0.0",
+  "description": "Sistema de estudos Pomodoro com mixer de sons ambientes e alarmes sintetizados",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
