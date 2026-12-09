@@ -306,12 +306,11 @@
   function completeCurrentSession(skipped = false) {
     stopTimer();
 
-    if (!skipped) {
-      soundEngine.playAlarm(state.settings.alarmPreset);
-    }
-
     if (currentMode === 'focus') {
+      stopAmbientSounds();
+
       if (!skipped) {
+        soundEngine.playAlarm(state.settings.alarmPreset);
         recordCompletedFocus();
       }
       completedFocusInCycle += 1;
@@ -331,6 +330,9 @@
 
       setMode(nextMode, { autoStart: !skipped && state.settings.autoStartBreak });
     } else {
+      if (!skipped) {
+        soundEngine.playAlarm(state.settings.alarmPreset);
+      }
       const msg = 'Pausa finalizada! Pronto para o próximo foco?';
       if (!skipped) {
         showToast(msg);
@@ -490,6 +492,14 @@
       card.querySelector('.sound-slider').value = String(pct);
       card.querySelector('.sound-vol-label').textContent = `${pct}%`;
     });
+  }
+
+  function stopAmbientSounds() {
+    if (!soundEngine.hasActiveAmbient()) return false;
+    soundEngine.stopAllAmbient();
+    clearActivePresetChips();
+    refreshSoundCardsUI();
+    return true;
   }
 
   function clearActivePresetChips() {
@@ -822,9 +832,7 @@
     });
 
     els.stopAllSoundsBtn.addEventListener('click', () => {
-      soundEngine.stopAllAmbient();
-      clearActivePresetChips();
-      refreshSoundCardsUI();
+      stopAmbientSounds();
       showToast('Sons ambientes pausados');
     });
 
